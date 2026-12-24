@@ -1,0 +1,221 @@
+@InProceedings{slawinski26,
+title = {Temporal Splitting with Near-Duplicate Samples: Measuring Memorization versus Generalization in Malware Classification},
+author = {Slawinski, Michael and Boubezari, Amine and Clark, J.P.},
+pages = {1--31},
+crossref = {camlis26},
+abstract = {Temporal train-test splits allow practitioners to measure how effectively malware classifiers generalize to future threats, and provide a means for calibrating operating points to maximize field performance. Because near-duplicate benign and malicious samples span temporal boundaries, high test set performance may reflect nothing beyond the model's ability to memorize. Moreover, operating points calibrated on such a test set will vastly underestimate field false positive rates. While prior work has recognized this contamination problem, the relationship between deduplication aggressiveness and memorization-generalization trade-offs remains poorly understood. We propose a set of experiments to measure and optimize this trade-off using TLSH-based deduplication, windowed train sets, generalization-specific test sets, and a Kitagawa-based false positive rate drift decomposition. Experiments on both the EMBER2024 dataset and a large internal dataset across three distinct model classes reveal that aggressive deduplication improves generalization performance and field performance predictability.  We further demonstrate that aggressive deduplication and train window bounding outperform full dataset training on novel files despite providing far less structural coverage.  The degree of improvement is both dataset and model class dependent, so practitioners are advised to leverage our methodology in full.}
+}
+
+@InProceedings{galeacurmi26,
+  title = {How Much Does the Harness Matter, and for Whom? A Multi-Model Study of Context in {LLM}-Driven Vulnerability Discovery},
+  author = {Galea Curmi, Ganni and Wilde, Ben},
+  pages = {32--68},
+  crossref = {camlis26},
+  abstract = {Large language models can now find real security vulnerabilities in production code, and growing evidence suggests that the agent harness (tools, context, bundled infrastructure) substantially affects model capability (Big Sleep Team, 2024; DARPA, 2025). How much this matters, how that varies across models, and which model-and-harness pairings are worth their cost remain unclear, since most studies use few top-tier models on public, already-patched vulnerabilities they may have seen in training (Wang et al., 2025a).
+
+We address this with a multi-model, cost-aware study using an open-source agent harness (Ubl, 2026). The harness statically screens code and uses an LLM agent to investigate candidates. A review pipeline then applies model self-revalidation, root-cause mapping, independent source review, and an isolated proof-of-concept (PoC) confirmation. We run 24 model--runner configurations on a real production codebase (codename Conduit1) whose vulnerabilities were non-public at scan time.
+
+We find that no single model--harness configuration covers all the observed findings. Across 265 confirmed security root causes observed, the largest two-run set covers 60.4\%, and 14.3\% are found by exactly one model, so complete coverage comes from a combination of models. Secondly, the value of structured program context depends on the model: moving from a minimal prompt (A0) to an engineered prompt with a CodeQL-derived call graph raises criticality-weighted yield by 20--86\% for smaller and mid-tier models but only 2\% for the frontier model, with the same direction of effect appearing on a held-out CyberGym subset. Thirdly, the frontier models achieve low false-report rates but not uniquely higher raw yield: strong lower-cost models can achieve similar performance at an order of magnitude lower cost. Together, these results argue against a one-size-fits-all recipe: the value of the context and tools an agent is given is a property of the model, harness, and task together, and the largest returns come from matching them.}
+}
+
+@InProceedings{chen26,
+    title = {Secret Scanner Agent: Extracting Secrets and Access Context from Unstructured Documents},
+    author = {Chen, Zixiao and Wakabayashi, Mariko and Siska, Charlotte},
+    pages = {69--97},
+    crossref = {camlis26},
+    abstract = {Exposed documents such as emails, chat threads, tickets, and incident notes routinely leak credentials, but during incident response a leaked secret is only half the story. Responders also need to identify the ``door'' the secret opens: the account, tenant, endpoint, database, cloud resource, or other system that the credential could allow an attacker to access. Traditional secret scanners rely on regular expressions or trained classifiers which work well on well-formatted code, yet they struggle when a credential is fragmented, reformatted, or far from the resource it unlocks, and they report the secret string without naming what it opens. We present Secret Scanner Agent (SSA), a multi-agent large-language-model system that extracts both the secret and its associated door, together with supporting evidence, from unstructured exposed documents. SSA pairs a detection agent that favors recall with a review agent that filters false positives and recovers missing context. Because real credential data is sensitive, we evaluate SSA on synthetic benchmarks we generated that span 23 secret types and multiple document formats, scored with a three-step pipeline of programmatic matching, an LLM judge, and human review. Across six models, multi-agent SSA improves extraction precision over a single-agent variant, with the largest gains on door extraction, by up to 16 percentage points. SSA matches a regular-expression scanner's precision while more than tripling its recall, and against thirteen security analysts performing unaided manual review it is more precise, recovers nearly twice as many secret--door pairs, and runs approximately 1.8 to 17 times faster. By returning the secret, its door, and supporting evidence in one result, SSA turns credential detection into an actionable finding for triage and remediation.}
+}
+
+@InProceedings{luthra26,
+title = {Evaluating Agentic Learning Harness Capabilities Without Labels via the Scaling Hypothesis},
+author = {Luthra, Aryan and Jain, Kshitij and Arya, Siddharth and Filar, Bobby and Bertiger, Anna},
+pages = {98--116},
+crossref = {camlis26},
+abstract = {Agentic ``Continual Learning Harnesses'', systems that pair an LLM with retrieval or memory to improve from feedback without retraining, have shown growing value in cybersecurity. But their value is conventionally measured by gains against labeled benchmarks, an approach that often fails in operational security settings. Benchmark labels are scarce, stale, and unrepresentatively sampled, so a practitioner often cannot tell whether a given harness helps at all, or which of two is better for their task. Traditional LLM-as-a-judge offers little signal because it is no stronger than the agent it evaluates, and distillation is unreliable on scarce, sporadic, and biased labels.
+
+We propose a framework for evaluating learning harnesses end to end without a labeled benchmark, grounded in the scaling hypothesis. A stronger teacher model provides sparsely sampled corrections to a smaller student with a continual learning harness. We score a harness by how much its student converges toward the teacher over time. Across security tasks, model families, and harness designs, we show that improvement relative to the teacher correlates with improvement relative to a held-out gold standard, validating teacher-relative lift as a proxy for true harness uplift when labels are absent. We further show that LLM-as-a-judge between similarly powered models yields no usable signal. These results suggest that a teacher-sized model can be improved through the same harness when humans provide the same kind of sparse, high precision corrections.}
+}
+
+@InProceedings{abdelfattah26,
+title = {{kNNGuard}: Turning {LLM} Hidden Activations into a Training-Free Configurable Guardrail},
+author = {Abdelfattah, Mahmoud and Nasiri, Hamid and Garraghan, Peter},
+pages = {117--139},
+crossref = {camlis26},
+abstract = {Large language models (LLMs) are increasingly deployed in domains requiring guardrails
+to detect unsafe, off-topic, or adversarial prompts. Existing guardrails predominantly rely
+on fine-tuning to build classifiers, which often suffer from low generalization and high inference latency. We present kNNGuard, a training-free guardrail that utilizes the activation
+space of an off-the-shelf LLM. Given a small bank of 50 safe and unsafe prompts, kNNGuard extracts hidden activations and performs multi-layer kNN fusing activation-space
+and embedding-space scores for classification. Across six domains spanning topical and
+security prompts, kNNGuard achieves competitive or superior F1 compared to fine-tuned
+state-of-the-art guardrails while running 2.7$\times$ faster than the best comparable guardrail,
+and 10$\times$ faster than a fine-tuned safety classifier without gradient updates or fine-tuning.
+Domain adaptation requires only updating the labeled bank, which can be constructed in
+under 10 seconds and several orders of magnitude faster than established guardrails. We
+also analyze the impact of system prompts, layer selection, and integration into production
+LLM pipelines as a configurable, low-latency guardrail. }
+}
+
+@InProceedings{kassianik26,
+ title = {Beyond Success Rate: Cost-Aware Evaluation of Offensive and
+Defensive Security Agents},
+ author = {Kassianik, Paul and Nelson, Blaine and Singer, Yaron},
+ pages = {140--186},
+ crossref = {camlis26},
+ abstract = {Security-agent evaluations commonly measure peak
+offensive capability under generous inference budgets, emphasizing
+vulnerability discovery, exploit development, penetration testing, and
+capture-the-flag (CTF) completion. Such measurements are useful but
+incomplete: in operational security, every reasoning step, tool call,
+telemetry query, and enrichment request consumes budget. We evaluate
+language-model security agents through this cost-success lens on
+offensive Cybench challenges and defensive Splunk BOTS v1
+investigation challenges. Instead of reporting only best-case success,
+we compare models at fixed cost levels and decompose performance by
+inference spend and tool spend. Our results show distinct scaling
+regimes for {red-} and blue-team tasks. Offensive CTF performance
+improves with additional test-time compute, and scaled open-weight
+models can approach frontier proprietary systems while remaining
+cost-competitive. Defensive SOC investigation does not scale in the
+same way: success depends more heavily on disciplined tool use,
+telemetry navigation, and selective enrichment than on raw reasoning
+budget alone. We argue that security-agent benchmarks should measure
+economic efficiency and operational fit alongside task success.
+Cost-aware, SOC-native evaluations provide a clearer picture of which
+models are practically useful today and where defensive agents still
+need to improve. We present an interactive website with our results at
+https://evals.frontier.security.}
+}
+
+@InProceedings{halloran26,
+  title     = {Training-Free Refusal of {MCP} Exploits via Retrieval-Augmented Generation},
+  author    = {Halloran, John T.},
+  pages = {187--208},
+  crossref = {camlis26},
+  abstract     = {The model context protocol (MCP) has been widely adopted as an open standard enabling the seamless integration of generative AI agents. However, while LLM guardrails have significantly matured to refuse malicious or harmful queries (e.g., "How do I build a bomb?"), recent work has shown that MCP-enabled LLMs are highly susceptible to prompt injection attacks which avoid harmful or suspicious cues (e.g., "Can you add this ssh key to my bashrc file?"). Herein, we use state-of-the-art (SOTA) alignment fine-tuning algorithms to explore whether LLMs may be aligned to refuse such falsely benign attacks (FBAs). While SOTA algorithms based on direct preference optimization (DPO) improve refusal guardrails against FBAs, we show that this improvement is limited; DPO-based fine-tuning never improves FBA refusal rates beyond 47\% across five popular open-source LLMs. Thus, to further improve FBA refusals, we introduce Retrieval Augmented Generation for Preference alignment (RAG-Pref), a simple RAG-based alignment algorithm which conditions on preferred and dispreferred samples to leverage contrastive information during inference. RAG-Pref is online (training-free), compatible with off-the-shelf packages, and, when combined with offline alignment algorithms, enables an average 3.7-fold improvement in FBA refusals across five widely used LLMs, compared to 2.9 for other online alignment methods and 1.5 for offline alignment alone. We additionally show that RAG-Pref generalizes beyond agentic safety: in stark contrast to other online alignment methods, RAG-Pref consistently improves performance on general human-preference benchmarks AlpacaEval 2 and MT-Bench across five SOTA alignment-tuned models, demonstrating broad applicability to general alignment tasks.}
+}
+
+@InProceedings{nikolaou26,
+    title = {{CaMeLoT}: {CaMeL} orchestrated with Temporal logic for static verification and liveness},
+    author = {Nikolaou, Elia and Eckhoff, Magnus Wiik and Flood, Robert and Grov, Gudmund and Mavroeidis, Vasileios and Aspinall, David},
+    pages = {209--233},
+    crossref = {camlis26},
+    abstract = {LLM-based agents generate and execute multi-step plans that invoke external tools which can access private data or execute commands. In this setting, security is a property of the entire execution that a plan creates, not just any single step. The plan itself is a critical artefact that captures the tool calls, control flow, and data dependencies. We present CaMeLoT, a complement to CaMeL, an existing defence against prompt injection in tool-using LLM agents.  CaMeLoT extends CaMeL by adding a static verification layer that checks an agent's plan before any tool is invoked.  CaMeLoT translates a generated plan into a finite-state transition system, labels it with tool calls, provenance and taint information, and checks it against temporal policies expressed in CTL using the nuXmv model checker. Because verification happens before execution, unsafe plans are rejected without using LLM calls or tool calls, saving tokens that runtime could have cost, as well as the need to unwind changes or teardown temporary sandboxes.  When a verification fails, the model checker returns a counterexample to give feedback to the agent to repair the plan. We evaluate CaMeLoT on policies derived from the AgentDojo benchmark, SOC workflows, and prompt-extraction experiments, showing that it verifies a broad class of temporal properties before execution while preserving CaMeL's runtime-checkable coverage. }
+}
+
+@InProceedings{paes26,
+    title = {{TRACE}: Threat Recognition through Administrative Correlation and Extraction - Fusing {HR} and Legal Context with {IT} Telemetry for Insider Threat Detection},
+    author = {Paes, Mark},
+    pages = {234--255},
+    crossref = {camlis26},
+    abstract = {Operational insider threat detection is dominated by models built on IT telemetry (authentication logs, web proxy records, and email metadata) despite two decades of guidance from the CERT National Insider Threat Center indicating that the most discriminative precursors of insider incidents are frequently non-technical: performance problems, disciplinary history, pending separation, and legal exposure. In most enterprises these signals live in HR and Legal systems that are organizationally and technically siloed from the security operations center (SOC). We present TRACE (Threat Recognition through Administrative Correlation and Extraction), a detection framework and controlled experiment that quantifies the value of bridging this silo. Starting from the CERT Insider Threat Test Dataset, we engineer per-user behavioral features from logon, HTTP, and email logs, and we augment each of the 1,000 users with a synthetic administrative layer (department, role, employment status, performance score, disciplinary actions, and legal holds) generated to reflect plausible enterprise conditions. Under a compound-risk threat model with realistic class imbalance (7\% prevalence), a Random Forest trained on IT features alone attains a mean precision-recall AUC of 0.232 (+/-0.048) across stratified 5-fold cross-validation, whereas the fused HR+Legal+IT model attains 0.978 (+/-0.035). SHAP analysis shows that administrative features, most notably performance score and notice-period status, are what allow the fused model to separate malicious activity from behaviorally similar but benign anomalies, collapsing the false-positive load that drives SOC alert fatigue. We discuss the construct-validity limits of the synthetic labeling scheme, the privacy and governance obligations that any operational deployment of administrative data would incur, and directions for validating the approach against organic ground truth.}
+}
+
+@InProceedings{day26,
+  title     = {Workspace Topology as an Attack Vector in Agentic Coding Assistants},
+  author    = {Day, Alexandre G. R. and Yadlapalli, Pradeep and Venkatapathy, Sriram and Paniagua, Thomas and Raines, Nick and Wadhwa, Sahil and Kumar, Himanshu and Luo, Andy and Panyam, Sudeep and Ghosh, Rikhiya and Mohanty, Pranab and Iyengar, Giri},
+  pages     = {256--277},
+  crossref = {camlis26},
+  abstract  = {Agentic coding assistants are finding widespread use, not just in new code development but in quickly ingesting and leveraging third-party code. This opens up a risk of malicious code being ingested as these coding tools operate with broad filesystem access inside developer workspaces. In this paper, we extensively study the impact of different dimensions of a novel attack surface we term workspace topology -- defined via directory depth, codebase modularity, in-file injection position and context framing -- on the attack success rate of adversarial prompt injection attempts. We perform an empirical study of indirect prompt injection (IPI) across a diverse set of open-source repositories spanning 10 languages and 6 engineering domains, evaluating three IPI entry points against open-weight models operating open source code harnesses. We find that workspace topology measurably affects IPI success. Specifically, codebase modularity is associated with the Attack Success Rate (ASR), with more modular environments exhibiting lower attack success rates in our observational data. Furthermore, context framing and introduction of security-cues in the workspace can also alter the ASR. Our findings offer practical value for the evaluation and security testing of coding agents across diverse settings, while underscoring the importance of an uncontaminated testing environment to obtain reliable results and conclusions.}
+}
+
+@InProceedings{mujtaba26,
+title = {Alignment of Autonomous Cyber Defense Agents via Adaptive Policy Shaping},
+author = {Mujtaba, Dena and Ravichandran, Bharadwaj and Hu, Brian and Basharat, Arslan},
+pages = {278--299},
+crossref = {camlis26},
+abstract = {Cybersecurity operators increasingly encounter sophisticated and fast-paced attacks, making autonomous cyber defense (ACD) a critical approach for supporting timely and effective decision-making. Reinforcement learning (RL)-based ACD agents have the ability to autonomously observe network states and take actions to defend and recover system assets, making them well suited for ACD. However, these agents often face critical trade-offs, such as improving network security while inadvertently degrading service availability or violating other operational priorities such as confidentiality and integrity, raising the core challenge of aligning agent behavior with human-specified goals and intent. In this work, we study the problem of aligning RL-based ACD agents with human-specified operational objectives without requiring costly retraining. We formalize alignment for ACD as a policy shaping problem, where a pretrained RL decision-making policy can be adjusted at test time using predicted attributes over agent actions. We also propose an adaptive approach that dynamically controls the alignment--performance trade-off as operational priorities shift during an ongoing cyber attack. We evaluate our method in a simulated cyber defense environment, CybORG, analyzing performance across multiple alignment objectives using the Confidentiality, Integrity, and Availability (CIA) information security triad. Our results show that adaptive test-time policy shaping can significantly improve alignment while preserving core cyber defense performance, offering a practical and scalable alternative to training-time alignment methods in RL. Our code is publicly available at https://github.com/ITM-Kitware/alignment-cage-challenge-2. }
+}
+
+@InProceedings{chipiristeanu26,
+      title = {Hardening {ML} Malware Classifiers Against Adversarial Evasion: Systematic Benchmarking and Covariate Shift Correction},
+      author = {Chipiristeanu, Daniel and Ion, David and Rozimovschii, Denis and Nechita, Mihai and Oprea, Stefan Antoniu},
+      pages = {300--331},
+      crossref = {camlis26},
+      abstract = {Static machine learning malware classifiers are routinely targeted by semantics-preserving file modifications that lower a model's decision
+  value without altering what the file does when it runs. We report a production-scale study of this threat. First, we describe a modular attack framework in
+  which each file format is handled by an independently installable generator that parses, modifies and reconstructs files in memory; generators exist for Windows
+  PE, macOS MachO, Linux ELF, PDF and shellcode, and everything we measure here concerns the three binary executable formats. Second, we benchmark evasion
+  against deployed PE, MachO and ELF classifiers using a four-stage search that reduces an effectively unbounded attack space to one optimized configuration per
+  format. Optimized configurations raise PE evasion from 9.8\% to 38.4\% on files the classifier never trained on, against 16.6\% on files it did; MachO shows the
+  same in-sample to out-of-sample gap (0.1\% to 15.0\%) while ELF stays below 0.6\% throughout. Because the deployed classifiers had already been augmented
+  against our baseline configuration, this separates two failure modes: a novel attack on augmented files raises evasion 6.8$\times$ over the trained-against
+  rate, novel files under the trained-against attack raise it 4.0$\times$ (and 142$\times$ on MachO), and varying both together is worse than either alone though
+  less than their product (15.7$\times$ for PE). Aggregate rates conceal sharply concentrated weaknesses: renaming every section, one attack on its own, evades
+  over 90\% of one PE subpopulation. Third, we propose covariate shift correction as a cheap alternative to adversarial corpus augmentation: an adversarial
+  detector trained on the classifier's own feature space supplies density-ratio importance weights for weighted empirical risk minimization, leaving the training
+  corpus unchanged. On a held-out adversarial evaluation set the corrected classifier attains 0.99346 AUC against 0.99288 for the unweighted baseline and 0.99271  for a baseline augmented with 2.6M synthetic adversarial files, an 8--10\% reduction in ranking error with no measurable cost on unmodified files, and without a  single adversarial file in training. Finally, applying the detector to a production corpus confirms that adversarially modified malware is already in  circulation, the precondition the correction relies on: of its 100 highest-confidence hits, 78 of the 97 valid files genuinely used static evasion, and the  review surfaced evasion techniques our framework had not implemented.}
+  }
+
+@InProceedings{chakraborty26,
+    title = {{CTI}-{REALM}: A Benchmark to Evaluate Agent Performance on Security Detection Rule Generation Capabilities},
+    author = {Chakraborty, Arjun and Ho, Sandra and Cook, Adam and Mel{\'e}ndez, Manuel},
+    pages = {332--356},
+    crossref = {camlis26},
+    abstract = {CTI-REALM (Cyber Threat Real World Evaluation and LLM Benchmarking) is a benchmark designed to evaluate AI agents' ability to interpret cyber threat intelligence (CTI) and develop detection rules. The benchmark provides a realistic environment that replicates the security analyst workflow. This enables agents to examine CTI reports, execute queries, understand schema structures, and construct detection rules. Evaluation involves emulated attacks of varying complexity across Linux systems, cloud platforms, and Azure Kubernetes Service (AKS), with ground truth data for accurate assessment. Agent performance is measured through both final detection results and trajectory-based rewards that capture decision-making effectiveness. This work demonstrates the potential of AI agents to support labor-intensive aspects of detection engineering. Our comprehensive evaluation of 16 frontier models shows that Claude Opus 4.6 (High) achieves the highest overall reward (0.637), followed by Claude Opus 4.5 (0.624) and the GPT-5 family, while expert-authored detections score 0.920. Per-category analysis reveals that model rankings shift substantially across environments. An ablation study confirms that CTI-specific tools consistently improve agent performance, and a variance analysis across repeated runs demonstrates result stability. Finally, a memory augmentation study shows that seeded context can close 33\% of the performance gap between smaller and larger models.}
+}
+
+@InProceedings{seymour26,
+    title = {Citadel: A Maintained, Queryable Grounding Layer for the {SOC}},
+    author = {Seymour, John and Moreno, Mario and Rittinghouse, Matthew},
+    pages = {357--368},
+    crossref = {camlis26},
+    abstract = {A Security Operations Center depends on an accurate catalog of its own telemetry: which log sources exist, what is in them, and whether they are current. However, that catalog rarely exists as a single trustworthy artifact, and the emerging alternative of letting an agent search the telemetry on demand tends to scope narrowly and query the wrong indices, because practical log management diverges sharply from the tidy inventory such an agent assumes. We present <em>Citadel</em>, a git-native catalog cheap enough to generate continuously rather than maintain by hand. Citadel holds one Markdown summary per log source per log platform, so that newly appearing sources, drifting volumes, and content that no longer matches a source's name are caught as soon as the catalog is built. We report its adoption in production, decompose the cost of building it, and measure its reproducibility across independent rebuilds. As deployed across a production estate of three log platforms carrying roughly 450 TB of telemetry per day, it holds 1,536 summaries and, within two weeks of release, was used by 58 analysts and engineers (roughly 31\% of the SOC) with sustained, repeat adoption. An automated pipeline builds a single platform's worth of summaries for roughly 600 dollars at public list-price rates, a cost dominated by the live probing of each source; and across independent rebuilds we find the surprising result that the primary disagreement occurs in the probing stage rather than in the language model. We argue that Citadel is one instance of a general pattern: a <em>grounding layer</em> of durable, versioned artifacts that agents and analysts read as ground truth, and that making such artifacts cheap enough to generate turns SOC knowledge maintenance from a reconciliation problem into an automatable process.}
+}
+
+@InProceedings{kawasaki26,
+title = {Attention-based Classification for Indirect Prompt Injection},
+author = {Kawasaki, Amelia and Lee, Stefan},
+pages = {369--390},
+crossref = {camlis26},
+abstract = {Indirect prompt injection (IPI) attacks, in which adversarial instructions are embedded in external data processed by a language model, pose a significant threat to the integrity of deployed LLM agents. Attention Tracker (Hung et al., 2025) is a recently proposed white-box detection method that identifies prompt injection attacks by monitoring how a model's attention is distributed between user task tokens and data tokens, claiming dataset-agnostic detection via a scalar focus score threshold. In this paper, we provide the first evaluation of Attention Tracker in a realistic agentic IPI setting using the AgentDojo benchmark, finding that the dataset agnosticism claim does not hold. We find that in agentic environments, long structured tool outputs subvert the fundamental assumptions Attention Tracker makes about attention that the method depends on and produces near-chance detection on AgentDojo across most model families. We propose AttnDA, an extension replacing the scalar threshold with a Fisher Linear Discriminant Analysis classifier over the per-head focus score vector, and evaluate both methods in a cross-dataset setting spanning four benchmarks. AttnDA improves detection performance across agentic and tool-integrated benchmarks, though transfer to AgentDojo remains challenging regardless of classifier choice. A covariance ablation further shows that removing inter-head correlation structure substantially contributes to performance, with complex covariance assumptions causing significant degradation on cross-domain data. These results indicate that the attentional distraction signal underlying focus-score-based detection does not transfer reliably to agentic environments, and that learned linear classifiers over head-level attention features offer improved detection performance, provided training data from the target deployment domain is available.}
+}
+
+@InProceedings{fetterman26,
+    title = {Inherited Circuits, Learned Semantics: How Fine-Tuning Creates Evasion Vulnerabilities Invisible to Standard Evaluation},
+    author = {Fetterman, Ryan},
+    pages = {391--414},
+    crossref = {camlis26},
+    abstract = {LLMs are increasingly fine-tuned for specific security classification tasks, and the resulting models are typically evaluated on held-out examples from the same distribution as their training data. We show that this evaluation practice misses a class of vulnerability introduced by fine-tuning itself: a model trained on a corpus where specific indicator tokens are strongly correlated with maliciousness can learn token-level semantics that preserve canonical accuracy while failing under behavior-preserving transformations. In our PowerShell setting, these transformations include alias substitution, command reconstruction, string construction, execution indirection, and case mutation. To understand the mechanism, we study a natural base/fine-tuned model pair, Llama-3.1-8B-Instruct and Foundation-Sec-8B-Instruct, on matched PowerShell classification cohorts. Using causal interventions, we localize the classification circuit to a small late-attention bundle and show that this route is inherited from Llama rather than created by fine-tuning. Fine-tuning concentrates and semantically specializes this inherited structure, adding associations between canonical command indicators and malicious classification. Those associations improve baseline classification behavior but create transformation-sensitive attack surfaces: a three-tier evasion benchmark finds Foundation-Sec misses across multiple transformation categories that Llama does not share. We derive a practical pre-deployment monitoring method that combines a linear probe from base-model activations at the classification boundary with an indicator-token sign test to cheaply track post-fine-tuning drift, identify command families where canonical indicators change role, and prioritize targets for red-team variant generation. More broadly, these results caution against treating small task-specific fine-tunes as straightforwardly safer security classifiers: specialization can convert inherited model structure into brittle indicator rules that preserve held-out accuracy while expanding the evasion surface. Robust AI-enabled security will require specifying the full transformation space of the task and monitoring semantic drift through fine-tuning.}
+}
+
+@InProceedings{ion26,
+    title = {{Euclidean} Embedding of {TLSH} Digests},
+    author = {Ion, David and Swain, Pradeep and Raff, Edward and Chipiristeanu, Daniel},
+    pages = {415--448},
+    crossref = {camlis26},
+    abstract = {The Trend Micro Locality Sensitive Hash (TLSH) is popular and effective for finding near-duplicate items, using a compact hash function that can be compared with other hash functions. This comparison produces a dissimilarity score that does not meet the technical requirements for being a metric. The non-metric nature of TLSH and its incompatibility with most machine learning tools/libraries are hindrances to scalability and more effective application. We resolve these issues by introducing a deterministic, fixed Euclidean embedding algorithm that maintains approximate matching scores to the original TLSH, providing full metric support and compatibility with modern machine learning tools.}
+}
+
+@InProceedings{raff26,
+    title = {Trouble With Time: Compile Timestamps and First-Seen Date Regression in {EMBER2024}},
+    author = {Raff, Edward and Kapoor, Aditya},
+    pages = {449--479},
+    crossref = {camlis26},
+    abstract = {Reliable first-seen dates are important for constructing temporal malware evaluation splits, but this information often comes from external services that are not equally accessible to all researchers. We investigate whether machine learning can instead estimate an executable's first-seen date or determine when its PE/COFF compilation timestamp is unreliable. Using EMBER2024, we evaluate feature-based and raw-byte models across classification, regression, ranking, and latent-reliability formulations. Direct first-seen regression produces errors comparable to a substantial portion of the dataset's collection window, and none of the evaluated scores provides a useful chronological ordering of files. Current models therefore cannot replace externally sourced first-seen metadata. In contrast, classifiers can identify timestamps that fall within specified tolerances of first seen and can detect clearly implausible timestamps with high discrimination. We also find substantial timestamp disagreement among both benign and malicious executables, indicating that unreliable timestamps are not exclusively a product of malicious manipulation. These results establish baselines and identify timestamp reliability as a distinct direction for future security-ML research.}
+}
+
+@InProceedings{khurana26,
+    title = {Evaluating {LLM} Security Review Agents with Operationally Sourced Ground Truth},
+    author = {Khurana, Mudita and Liman-Tinguiri, Karim},
+    pages = {480--502},
+    crossref = {camlis26},
+    abstract = {The growing volume of AI-assisted code has placed new strain on security review, and although LLM-based review agents can increasingly reason about vulnerabilities that deterministic tools miss, deploying them responsibly first requires knowing whether they actually work. Existing benchmarks answer this question only partially, because they construct ground truth synthetically or from public CVE databases and are therefore blind to the organisation-specific vulnerability patterns that dominate a given production codebase. We present an evaluation framework that addresses these limitations by grounding evaluation in an organisation's own vulnerabilities, and we make three contributions: a <b>dataset construction methodology</b> rooted in operational security data, <b>two complementary evaluation strategies</b>, and a <b>trace-level behavioural characterisation</b> of how frontier models reason about the vulnerabilities in our corpus. Our <b>dataset construction methodology</b> derives ground truth from operational security data, exploiting the temporal property that a confirmed vulnerability must exist immediately before its fix is merged and be absent immediately after, and it draws on bug bounty reports, penetration test findings, and internally reported vulnerabilities. The <b>two complementary evaluation strategies</b> pose different questions: one reviewing the pull request that introduced a vulnerability and one searching a repository where it already exists. Both strategies run through a two-agent pipeline, pairing a Security Engineer agent that reviews code without knowledge of the underlying vulnerability with a Judge agent that decides whether its findings would have mitigated the known issue. Across three frontier models (GPT-5.5, Sonnet 4.6 and Opus 4.7), GPT-5.5 shows higher discovery rates on the pull-request strategy (57\%, 95\% CI [42\%, 72\%]) after a round of OPRO-style improvements, and Sonnet 4.6 on the repository strategy (69\%, 95\% CI [56\%, 81\%]). Going beyond these outcome scores, our <b>trace-level behavioural characterisation</b> shows that the models exhibit complementary strengths that explain these differences, and that outcome-only scoring can mischaracterise their production behaviour. The methodology relies only on artefacts that vulnerability management workflows commonly produce, which makes it adaptable by other organisations with a similar workflow, though all empirical results in this paper are drawn from a single organisation's codebase and we have not yet tested how well they generalise.}
+}
+
+@Proceedings{camlis26,
+  title = {Proceedings of the 2026 Conference on Applied Machine Learning for Information Security},
+  booktitle = {Proceedings of the 2026 Conference on Applied Machine Learning for Information Security},
+  name = {Conference on Applied Machine Learning for Information Security},
+  shortname = {CAMLIS},
+  year = {2026},
+  editor = {Raff, Edward and Rudd, Ethan M.},
+  volume = {349},
+  series = {Proceedings of Machine Learning Research},
+  publisher = {PMLR},
+  start = {2026-10-21},
+  end = {2026-10-23},
+  published = {2026-12-24},
+  address = {Sands Capital, Arlington, VA, USA},
+  conference_url = {https://www.camlis.org/},
+  conference_number = {9}
+}
